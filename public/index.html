@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocExtractor — Descargador de Documentos PDF</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+  <main class="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8">
+    <header class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">DocExtractor</h1>
+      <p class="text-slate-400 text-sm mt-2">
+        Pega el enlace del documento para procesarlo y obtener un PDF limpio.
+      </p>
+    </header>
+
+    <form id="extractForm" class="space-y-4">
+      <div>
+        <label for="urlInput" class="block text-sm font-medium text-slate-300 mb-2">
+          Enlace del documento
+        </label>
+        <div class="relative flex items-center">
+          <input
+            type="url"
+            id="urlInput"
+            name="url"
+            required
+            placeholder="https://www.scribd.com/document/123456789/ejemplo"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-4 pr-20 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+          />
+          <button
+            type="button"
+            id="clearBtn"
+            class="hidden absolute right-2 px-2.5 py-1 text-xs font-medium text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition"
+          >
+            Limpiar
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        id="submitBtn"
+        class="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-600/50 disabled:cursor-not-allowed text-white font-semibold py-3 px-4 rounded-xl transition"
+      >
+        <span id="btnText">Descargar PDF</span>
+      </button>
+    </form>
+
+    <!-- Estado de carga -->
+    <div id="statusBox" class="hidden mt-6 p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3">
+      <svg class="animate-spin h-5 w-5 text-indigo-400 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+      </svg>
+      <p id="statusMessage" class="text-sm text-slate-300">Analizando enlace...</p>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div id="errorBox" class="hidden mt-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm">
+      <strong class="font-semibold">Error:</strong> <span id="errorMessage"></span>
+    </div>
+
+    <!-- Mensaje de éxito -->
+    <div id="successBox" class="hidden mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm">
+      <strong class="font-semibold">¡Listo!</strong> <span id="successMessage"></span>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
